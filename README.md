@@ -24,10 +24,12 @@ balance domain, where two services are required:
 
 Data types are self-explanatory:
 
-- **user_id** is the identifier of the user.
+- **user_id** is the identifier of the user, unique per user.
 - **amount** is the amount related to the user's balance.
-- **currency** is the currency of the amount (e.g. "USD", "EUR")
-- **timestamp** is the time when the event was created.
+- **currency** is the currency of the amount in
+  [ISO 4217 format](https://en.wikipedia.org/wiki/ISO_4217).
+- **timestamp** is the time when the event was created in
+  [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).
 
 Keep in mind that we may receive multiple events for the same user and currency,
 and the amount can be positive or negative.
@@ -58,11 +60,10 @@ user in the path.
 ## Requirements
 
 - Use python 3.13+.
-- You can use any python frameworks/libraries you want.
-- You can use any messaging system you want (Kafka, RabbitMQ, etc.). Even, if
-  you struggled to implement a messaging system, you can simulate the process to
-  consume the events.
-- You can use any data storage you want (in-memory, file-based, database, etc.)
+- You can use any python frameworks/libraries.
+- You can use any messaging system (Kafka, RabbitMQ, etc.). Even, if you see it
+  may take too much time, you can simulate the process to consume the events.
+- No storage restriction (in-memory, file-based, database...)
 - No need to implement authentication or authorization for REST API.
 
 ## Submission
